@@ -29,6 +29,9 @@ settings-modules-notifications-icon-bg-color = Icon Background
 settings-modules-notifications-label-show = Show Label
     .description = Display notification count label
 
+settings-modules-notifications-hide-when-empty = Hide When Empty
+    .description = Hide the module when there are no notifications and DND is off
+
 settings-modules-notifications-label-color = Label Color
     .description = Label text color
 

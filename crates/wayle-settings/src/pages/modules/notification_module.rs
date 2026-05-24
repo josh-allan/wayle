@@ -3,7 +3,7 @@
 use wayle_config::Config;
 
 use crate::{
-    editors::{text::text, toml_editor::toml_editor},
+    editors::{text::text, toggle::toggle, toml_editor::toml_editor},
     pages::{
         nav::LeafEntry,
         sections::bar_button::{
@@ -43,6 +43,7 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                 SectionSpec {
                     title_key: "settings-section-general",
                     items: vec![
+                        toggle(&module.hide_when_empty),
                         text(&module.icon_name),
                         text(&module.icon_unread),
                         text(&module.icon_dnd),

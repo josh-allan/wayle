@@ -63,6 +63,11 @@ pub struct NotificationConfig {
     #[default(true)]
     pub label_show: ConfigProperty<bool>,
 
+    /// Hide the module when there are no notifications and DND is off.
+    #[serde(rename = "hide-when-empty")]
+    #[default(false)]
+    pub hide_when_empty: ConfigProperty<bool>,
+
     /// Label text color token.
     #[serde(rename = "label-color")]
     #[default(ColorValue::Token(CssToken::Green))]

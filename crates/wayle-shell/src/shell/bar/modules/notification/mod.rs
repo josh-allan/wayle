@@ -128,7 +128,7 @@ impl Component for NotificationModule {
         &mut self,
         msg: NotificationCmd,
         _sender: ComponentSender<Self>,
-        _root: &Self::Root,
+        root: &Self::Root,
     ) {
         let notification_config = &self.config.config().modules.notifications;
 
@@ -136,13 +136,24 @@ impl Component for NotificationModule {
             NotificationCmd::NotificationsChanged(count) => {
                 self.count = count;
                 self.update_display(notification_config);
+                if notification_config.hide_when_empty.get() {
+                    root.set_visible(self.count > 0 || self.dnd);
+                }
             }
             NotificationCmd::DndChanged(dnd) => {
                 self.dnd = dnd;
                 self.update_display(notification_config);
+                if notification_config.hide_when_empty.get() {
+                    root.set_visible(self.count > 0 || self.dnd);
+                }
             }
             NotificationCmd::IconConfigChanged => {
                 self.update_display(notification_config);
+                if notification_config.hide_when_empty.get() {
+                    root.set_visible(self.count > 0 || self.dnd);
+                } else {
+                    root.set_visible(true);
+                }
             }
             NotificationCmd::UpdateThresholdColors(colors) => {
                 self.bar_button

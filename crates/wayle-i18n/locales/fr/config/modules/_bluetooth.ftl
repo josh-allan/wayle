@@ -32,6 +32,9 @@ settings-modules-bluetooth-icon-bg-color = Arrière-plan de l'icône
 settings-modules-bluetooth-label-show = Afficher le libellé
     .description = Afficher le libellé de connexion
 
+settings-modules-bluetooth-hide-label-when-disconnected = Masquer le libellé quand déconnecté
+    .description = Afficher uniquement l'icône quand aucun appareil n'est connecté
+
 settings-modules-bluetooth-label-color = Couleur du libellé
     .description = Couleur du texte du libellé
 

@@ -56,6 +56,8 @@ pub enum BarButtonInput {
     ConfigChanged,
     /// Apply threshold-based color overrides.
     SetThresholdColors(ThresholdColors),
+    /// Override label visibility independent of the label-show config.
+    SetLabelVisible(bool),
 }
 
 /// Command outputs from async watchers.
@@ -74,6 +76,8 @@ pub struct BarButton {
     tooltip: Option<String>,
     size_frozen: bool,
     pending_label: Option<String>,
+    /// Runtime label visibility override (AND-ed with the label-show config).
+    label_visible: bool,
     pub(super) variant: BarButtonVariant,
     pub(super) colors: BarButtonColors,
     pub(super) behavior: BarButtonBehavior,
@@ -144,7 +148,7 @@ impl Component for BarButton {
                     add_css_class: "label-container",
 
                     #[watch]
-                    set_visible: model.behavior.show_label.get(),
+                    set_visible: model.effective_show_label(),
 
                     #[watch]
                     set_hexpand: model.settings.is_vertical.get(),
@@ -185,6 +189,7 @@ impl Component for BarButton {
             tooltip: init.tooltip,
             size_frozen: false,
             pending_label: None,
+            label_visible: true,
             variant: init.settings.variant.get(),
             colors: init.colors,
             behavior: init.behavior,
@@ -215,7 +220,7 @@ impl Component for BarButton {
         ComponentParts { model, widgets }
     }
 
-    fn update(&mut self, msg: Self::Input, _sender: ComponentSender<Self>, _root: &Self::Root) {
+    fn update(&mut self, msg: Self::Input, _sender: ComponentSender<Self>, root: &Self::Root) {
         match msg {
             BarButtonInput::SetIcon(icon) => self.icon = icon,
             BarButtonInput::SetLabel(label) => {
@@ -241,6 +246,11 @@ impl Component for BarButton {
                     self.threshold_overrides = colors;
                     self.reload_css();
                 }
+            }
+            BarButtonInput::SetLabelVisible(visible) => {
+                self.label_visible = visible;
+                self.apply_css_classes(root);
+                force_window_resize(root);
             }
         }
     }
@@ -274,6 +284,10 @@ impl BarButton {
         root.set_css_classes(&self.css_classes());
     }
 
+    fn effective_show_label(&self) -> bool {
+        self.behavior.show_label.get() && self.label_visible
+    }
+
     fn css_classes(&self) -> Vec<&'static str> {
         let mut classes = vec![BarButtonClass::BASE];
 
@@ -283,7 +297,7 @@ impl BarButton {
             BarButtonVariant::IconSquare => "icon-square",
         });
 
-        if !self.behavior.show_label.get() {
+        if !self.effective_show_label() {
             classes.push(BarButtonClass::ICON_ONLY);
         }
         if !self.behavior.show_icon.get() {
@@ -325,7 +339,7 @@ impl BarButton {
     }
 
     fn is_icon_only(&self) -> bool {
-        !self.behavior.show_label.get()
+        !self.effective_show_label()
     }
 
     fn icon_should_center(&self) -> bool {

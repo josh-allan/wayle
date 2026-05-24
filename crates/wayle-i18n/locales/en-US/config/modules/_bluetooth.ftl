@@ -32,6 +32,9 @@ settings-modules-bluetooth-icon-bg-color = Icon Background
 settings-modules-bluetooth-label-show = Show Label
     .description = Display connection label
 
+settings-modules-bluetooth-hide-label-when-disconnected = Hide Label When Disconnected
+    .description = Show only the icon when no device is connected
+
 settings-modules-bluetooth-label-color = Label Color
     .description = Label text color
 

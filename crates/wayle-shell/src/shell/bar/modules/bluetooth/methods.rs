@@ -60,5 +60,12 @@ impl BluetoothModule {
         let (icon, label) = Self::compute_display(config, bt);
         self.bar_button.emit(BarButtonInput::SetIcon(icon));
         self.bar_button.emit(BarButtonInput::SetLabel(label));
+
+        let has_connected = bt
+            .as_ref()
+            .map(|bt| !bt.connected.get().is_empty())
+            .unwrap_or(false);
+        let show_label = !config.hide_label_when_disconnected.get() || has_connected;
+        self.bar_button.emit(BarButtonInput::SetLabelVisible(show_label));
     }
 }

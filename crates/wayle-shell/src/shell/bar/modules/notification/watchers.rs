@@ -40,9 +40,15 @@ pub(super) fn spawn_watchers(
     let icon_name = config.icon_name.clone();
     let icon_unread = config.icon_unread.clone();
     let icon_dnd = config.icon_dnd.clone();
+    let hide_when_empty = config.hide_when_empty.clone();
     watch!(
         sender,
-        [icon_name.watch(), icon_unread.watch(), icon_dnd.watch()],
+        [
+            icon_name.watch(),
+            icon_unread.watch(),
+            icon_dnd.watch(),
+            hide_when_empty.watch()
+        ],
         |out| {
             let _ = out.send(NotificationCmd::IconConfigChanged);
         }

@@ -3,7 +3,7 @@
 use wayle_config::Config;
 
 use crate::{
-    editors::text::text,
+    editors::{text::text, toggle::toggle},
     pages::{
         nav::LeafEntry,
         sections::bar_button::{
@@ -43,6 +43,7 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                 SectionSpec {
                     title_key: "settings-section-general",
                     items: vec![
+                        toggle(&module.hide_label_when_disconnected),
                         text(&module.disabled_icon),
                         text(&module.disconnected_icon),
                         text(&module.connected_icon),

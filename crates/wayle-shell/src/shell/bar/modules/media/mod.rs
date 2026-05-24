@@ -128,6 +128,10 @@ impl Component for MediaModule {
                 Self::update_disc_mode(root, use_disc);
 
                 if let Some(player) = player {
+                    if media_config.hide_when_inactive.get() {
+                        root.set_visible(true);
+                    }
+
                     let label = helpers::build_label(media_config, &player);
                     self.bar_button.emit(BarButtonInput::SetLabel(label));
 
@@ -140,6 +144,10 @@ impl Component for MediaModule {
                     let token = self.active_player_watcher_token.reset();
                     watchers::spawn_player_watchers(&sender, &player, token);
                 } else {
+                    if media_config.hide_when_inactive.get() {
+                        root.set_visible(false);
+                    }
+
                     self.bar_button
                         .emit(BarButtonInput::SetLabel(String::from("--")));
                     self.bar_button

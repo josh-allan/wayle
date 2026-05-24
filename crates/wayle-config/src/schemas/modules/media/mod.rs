@@ -67,6 +67,11 @@ pub struct MediaConfig {
     #[default(Vec::new())]
     pub player_priority: ConfigProperty<Vec<String>>,
 
+    /// Hide the module when no media player is active.
+    #[serde(rename = "hide-when-inactive")]
+    #[default(false)]
+    pub hide_when_inactive: ConfigProperty<bool>,
+
     /// Format string for the label.
     ///
     /// ## Placeholders

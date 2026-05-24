@@ -14,6 +14,9 @@ settings-modules-media-players-ignored = Lecteurs ignorés
 settings-modules-media-player-priority = Priorité des lecteurs
     .description = Ordre de préférence des lecteurs sous forme de motifs glob correspondant aux noms de bus
 
+settings-modules-media-hide-when-inactive = Masquer si inactif
+    .description = Masquer le module lorsqu'aucun lecteur multimédia n'est actif
+
 settings-modules-media-format = Format
     .description = Format du libellé avec espaces réservés : {"{{ title }}"}, {"{{ artist }}"}, {"{{ album }}"}, {"{{ status }}"}, {"{{ status_icon }}"}
 

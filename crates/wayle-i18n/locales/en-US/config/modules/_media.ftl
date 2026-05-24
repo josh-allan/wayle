@@ -14,6 +14,9 @@ settings-modules-media-players-ignored = Ignored Players
 settings-modules-media-player-priority = Player Priority
     .description = Preferred player order as glob patterns matching bus names
 
+settings-modules-media-hide-when-inactive = Hide When Inactive
+    .description = Hide the module when no media player is active
+
 settings-modules-media-format = Format
     .description = Label format with placeholders: {"{{ title }}"}, {"{{ artist }}"}, {"{{ album }}"}, {"{{ status }}"}, {"{{ status_icon }}"}
 

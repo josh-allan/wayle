@@ -51,6 +51,7 @@ pub(super) fn spawn_watchers(
     let disconnected_icon = config.disconnected_icon.clone();
     let connected_icon = config.connected_icon.clone();
     let searching_icon = config.searching_icon.clone();
+    let hide_label_when_disconnected = config.hide_label_when_disconnected.clone();
 
     watch_cancellable!(
         sender,
@@ -59,7 +60,8 @@ pub(super) fn spawn_watchers(
             disabled_icon.watch(),
             disconnected_icon.watch(),
             connected_icon.watch(),
-            searching_icon.watch()
+            searching_icon.watch(),
+            hide_label_when_disconnected.watch()
         ],
         |out| {
             let _ = out.send(BluetoothCmd::IconConfigChanged);

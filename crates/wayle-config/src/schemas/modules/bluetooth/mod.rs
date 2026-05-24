@@ -60,6 +60,11 @@ pub struct BluetoothConfig {
     #[default(true)]
     pub label_show: ConfigProperty<bool>,
 
+    /// Show only the icon when no device is connected.
+    #[serde(rename = "hide-label-when-disconnected")]
+    #[default(true)]
+    pub hide_label_when_disconnected: ConfigProperty<bool>,
+
     /// Label text color token.
     #[serde(rename = "label-color")]
     #[default(ColorValue::Token(CssToken::Blue))]
