@@ -13,6 +13,7 @@ use super::{
     Bar,
     dropdowns::DropdownRegistry,
     factory::{BarItemFactory, BarItemFactoryInit},
+    visibility,
 };
 use crate::shell::services::ShellServices;
 
@@ -117,7 +118,7 @@ impl Bar {
         }
 
         if self.layout.show != new_layout.show {
-            root.set_visible(new_layout.show);
+            visibility::set_bar_visible(root, new_layout.show, &self.wants_visible);
         }
 
         let settings = &self.settings;

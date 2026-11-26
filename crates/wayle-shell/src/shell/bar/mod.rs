@@ -4,9 +4,10 @@ pub(crate) mod icons;
 mod methods;
 mod modules;
 mod styling;
+mod visibility;
 mod watchers;
 
-use std::rc::Rc;
+use std::{cell::Cell, rc::Rc};
 
 use factory::*;
 use gtk::prelude::*;
@@ -22,6 +23,8 @@ pub(crate) struct Bar {
     settings: BarSettings,
     services: ShellServices,
     dropdowns: Rc<DropdownRegistry>,
+    /// Latest show/hide request; a hide deferred for an open popover checks it.
+    wants_visible: Rc<Cell<bool>>,
     layout: BarLayout,
     css_provider: gtk::CssProvider,
     last_css: String,
@@ -164,6 +167,7 @@ impl Component for Bar {
             settings,
             services: init.services,
             dropdowns,
+            wants_visible: Rc::new(Cell::new(visible_on_startup)),
             layout: BarLayout {
                 monitor: String::new(),
                 extends: None,
